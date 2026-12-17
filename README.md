@@ -63,7 +63,6 @@ the tests. The page, the band labels and the breakdown table update automaticall
 | File | What it does |
 | --- | --- |
 | `app/services/tax_calculator.rb` | All the tax maths and input checking. Plain Ruby, no Rails. |
-| `app/services/tax_calculator/` | The small value classes it returns (`Band`, `Result`) and its error (`InvalidIncome`). |
 | `app/controllers/tax_estimates_controller.rb` | Reads the income from the web address and calls the calculator. |
 | `app/views/tax_estimates/show.html.erb` | The page: form, results and breakdown table. |
 | `app/helpers/tax_estimates_helper.rb` | Formatting: dollars, percentages, band labels, page title. |

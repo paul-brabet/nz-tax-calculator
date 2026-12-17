@@ -36,7 +36,15 @@ class TaxCalculator
   # A sanity limit so a typo (an extra few zeros) gets a clear message.
   MAX_INCOME = 1_000_000_000.to_d
 
-  # Band, Result and InvalidIncome live in app/services/tax_calculator/.
+  # One row of the band-by-band breakdown shown to users.
+  Band = Data.define(:from, :to, :rate, :income_in_band, :tax_in_band)
+
+  # Everything the page needs to show. Money values are BigDecimal, so they
+  # are exact (no floating-point surprises like 0.1 + 0.2 = 0.30000000000000004).
+  Result = Data.define(:income, :total_tax, :take_home, :effective_rate, :marginal_rate, :bands)
+
+  # Raised when calculate is given something that isn't a valid income.
+  class InvalidIncome < ArgumentError; end
 
   # Calculates tax for an annual income in dollars.
   # Accepts an Integer, BigDecimal or numeric String (e.g. "35000.50").
