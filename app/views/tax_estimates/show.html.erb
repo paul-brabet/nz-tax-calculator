@@ -1,0 +1,121 @@
+<%# The calculator page. Plain HTML: no JavaScript is needed. %>
+<% content_for :title, page_title(result: @result, error: @error) %>
+
+<header>
+  <h1>NZ income tax calculator</h1>
+  <p class="lead">
+    Estimate the income tax an individual pays on their yearly income, using IRD’s tax rates.
+  </p>
+</header>
+
+<%# GET form: the income ends up in the web address, so results can be shared.
+    "#results" makes the browser jump straight to the answer after calculating. %>
+<%= form_with url: root_path(anchor: "results"), method: :get, class: "calculator" do %>
+  <div class="field <%= "field--error" if @error %>">
+    <label for="income">Annual income before tax</label>
+    <p class="hint" id="income-hint">For example 65000 or $65,000.50</p>
+
+    <% if @error %>
+      <p class="error-message" id="income-error">
+        <span class="visually-hidden">Error:</span> <%= @error %>
+      </p>
+    <% end %>
+
+    <div class="input-row">
+      <%# type="text" with inputmode="decimal" (rather than type="number") lets
+          people type "$" and commas, and shows a number keypad on phones.
+          After an error, autofocus puts the cursor back here, and screen
+          readers read the error out with it. %>
+      <%= text_field_tag :income, @income_input,
+            id: "income",
+            inputmode: "decimal",
+            autocomplete: "off",
+            spellcheck: false,
+            autofocus: @error.present?,
+            "aria-describedby": ["income-hint", ("income-error" if @error)].compact.join(" "),
+            "aria-invalid": (@error.present? ? "true" : nil) %>
+      <button type="submit">Calculate</button>
+    </div>
+  </div>
+<% end %>
+
+<% if @result %>
+  <section id="results" class="results" aria-labelledby="results-heading">
+    <h2 id="results-heading">
+      Tax on <%= nzd(@result.income) %> a year
+    </h2>
+
+    <div class="headline">
+      <p class="headline__label">Income tax to pay</p>
+      <p class="headline__amount"><%= nzd(@result.total_tax) %></p>
+    </div>
+
+    <dl class="summary">
+      <div>
+        <dt>Take-home pay</dt>
+        <dd><%= nzd(@result.take_home) %> a year</dd>
+      </div>
+      <div>
+        <dt>Average tax rate</dt>
+        <dd>
+          <%= percent(@result.effective_rate) %>
+          <span class="explain">The share of total income paid in tax.</span>
+        </dd>
+      </div>
+      <div>
+        <dt>Top tax rate</dt>
+        <dd>
+          <%= percent(@result.marginal_rate) %>
+          <span class="explain">The rate paid on each extra dollar earned, such as a pay rise.</span>
+        </dd>
+      </div>
+    </dl>
+
+    <h3>How this was worked out</h3>
+    <p>
+      Each tax rate only applies to the part of income inside its band, not to the whole income.
+    </p>
+
+    <div class="table-wrap" role="region" aria-label="Tax by income band" tabindex="0">
+      <table>
+        <caption class="visually-hidden">Tax by income band for <%= nzd(@result.income) %></caption>
+        <thead>
+          <tr>
+            <th scope="col">Income band</th>
+            <th scope="col" class="num">Rate</th>
+            <th scope="col" class="num">Income in this band</th>
+            <th scope="col" class="num">Tax on this band</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @result.bands.each do |band| %>
+            <tr class="<%= "unused" if band.income_in_band.zero? %>">
+              <th scope="row"><%= band_label(band) %></th>
+              <td class="num"><%= percent(band.rate) %></td>
+              <td class="num"><%= nzd(band.income_in_band) %></td>
+              <td class="num"><%= nzd(band.tax_in_band) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colspan="2">Total</th>
+            <td class="num"><%= nzd(@result.income) %></td>
+            <td class="num"><%= nzd(@result.total_tax) %></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+<% end %>
+
+<aside class="note" aria-labelledby="note-heading">
+  <h2 id="note-heading">What this estimate covers</h2>
+  <p>
+    Income tax only, for an individual’s full tax year. It doesn’t include the ACC earners’ levy,
+    KiwiSaver, student loan repayments or tax credits, so actual take-home pay may be lower or higher.
+  </p>
+  <p>
+    Share a result by copying the web address. It includes the income entered.
+  </p>
+</aside>
