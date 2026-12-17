@@ -124,7 +124,15 @@ th, td { padding: 0.6rem 0.5rem; text-align: left; border-bottom: 1px solid #dde
 thead th { border-bottom: 2px solid var(--text); vertical-align: bottom; }
 tbody th { font-weight: 400; white-space: nowrap; }
 tfoot th, tfoot td { font-weight: 700; border-top: 2px solid var(--text); border-bottom: 0; }
-.num { text-align: right; white-space: nowrap; }
+.num { text-align: right; }
+td.num { white-space: nowrap; }
+
+/* On phones, let headings and band labels wrap so the table fits the screen. */
+@media (max-width: 30rem) {
+  table { font-size: 0.875rem; }
+  th, td { padding: 0.5rem 0.2rem; }
+  tbody th { white-space: normal; }
+}
 
 /* Bands the income doesn't reach are shown, but quieter. */
 tr.unused td, tr.unused th { color: var(--muted); }
