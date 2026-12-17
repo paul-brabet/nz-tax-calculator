@@ -106,6 +106,12 @@ class TaxCalculator
     [income, nil]
   end
 
+  # Turns calculate's input into a BigDecimal, so the maths uses one exact type.
+  # Accepts an Integer, BigDecimal or numeric String (e.g. "35000.50").
+  #
+  # Raises InvalidIncome for anything else, including floats (which can carry
+  # rounding errors into money) and nil. The web page already cleans input with
+  # parse_income, so this mainly protects direct calls (specs, the console).
   def self.to_decimal(value)
     case value
     when BigDecimal then value
