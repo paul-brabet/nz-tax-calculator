@@ -114,5 +114,7 @@ the tests. The page, the band labels and the breakdown table update automaticall
 
 - Enter pay per week, fortnight or month as well as per year.
 - Keep rates for past tax years, so older periods can be checked.
+- Check the tax brackets when the app starts (ascending order, with the open-ended
+  band last). Bands out of order would currently give the wrong tax with no error.
 - Add the ACC earners' levy and student loan repayments for a full take-home estimate.
 - Host it internally, so staff can use it from a link without installing Ruby.
