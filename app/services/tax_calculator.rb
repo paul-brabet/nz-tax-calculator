@@ -24,13 +24,14 @@ class TaxCalculator
   #   - up_to: the top of the band in dollars. Use nil for the last band ("and over").
   #   - rate:  the percentage rate for every dollar inside the band.
   # Bands must be in ascending order, and the last band must have up_to: nil.
+  # Values are BigDecimal so the money maths is exact.
   BRACKETS = [
-    { up_to: 15_600,  rate: "10.5" },
-    { up_to: 53_500,  rate: "17.5" },
-    { up_to: 78_100,  rate: "30" },
-    { up_to: 180_000, rate: "33" },
-    { up_to: nil,     rate: "39" }
-  ].map { |b| { up_to: b[:up_to]&.to_d, rate: b[:rate].to_d } }.freeze
+    { up_to: BigDecimal("15600"),  rate: BigDecimal("10.5") },
+    { up_to: BigDecimal("53500"),  rate: BigDecimal("17.5") },
+    { up_to: BigDecimal("78100"),  rate: BigDecimal("30") },
+    { up_to: BigDecimal("180000"), rate: BigDecimal("33") },
+    { up_to: nil,                  rate: BigDecimal("39") }
+  ].freeze
 
   # A sanity limit so a typo (an extra few zeros) gets a clear message.
   MAX_INCOME = 1_000_000_000.to_d

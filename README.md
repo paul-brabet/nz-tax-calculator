@@ -47,11 +47,11 @@ All rates live in one list at the top of `app/services/tax_calculator.rb`:
 
 ```ruby
 BRACKETS = [
-  { up_to: 15_600,  rate: "10.5" },
-  { up_to: 53_500,  rate: "17.5" },
-  { up_to: 78_100,  rate: "30" },
-  { up_to: 180_000, rate: "33" },
-  { up_to: nil,     rate: "39" }   # nil = "and over"
+  { up_to: BigDecimal("15600"),  rate: BigDecimal("10.5") },
+  { up_to: BigDecimal("53500"),  rate: BigDecimal("17.5") },
+  { up_to: BigDecimal("78100"),  rate: BigDecimal("30") },
+  { up_to: BigDecimal("180000"), rate: BigDecimal("33") },
+  { up_to: nil,                  rate: BigDecimal("39") }  # nil = "and over"
 ]
 ```
 
