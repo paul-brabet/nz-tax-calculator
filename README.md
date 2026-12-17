@@ -34,10 +34,10 @@ Then open <http://localhost:3000>.
 ### Running the tests
 
 ```bash
-bin/rails test
+bundle exec rspec
 ```
 
-There are 17 tests. They cover the four test cases from the brief, the edges of every tax
+The tests use RSpec. There are 17 examples. They cover the four test cases from the brief, the edges of every tax
 band, $0, incomes with cents, invalid input, and the page itself (results, errors and
 accessibility attributes).
 
@@ -55,7 +55,7 @@ BRACKETS = [
 ]
 ```
 
-Change the numbers, update the expected values in `test/services/tax_calculator_test.rb`, and run
+Change the numbers, update the expected values in `spec/services/tax_calculator_spec.rb`, and run
 the tests. The page, the band labels and the breakdown table update automatically.
 
 ## Where the code lives
@@ -67,7 +67,7 @@ the tests. The page, the band labels and the breakdown table update automaticall
 | `app/views/tax_estimates/show.html.erb` | The page: form, results and breakdown table. |
 | `app/helpers/tax_estimates_helper.rb` | Formatting: dollars, percentages, band labels, page title. |
 | `app/assets/stylesheets/application.css` | Styling. |
-| `test/` | Calculator tests and page tests. |
+| `spec/` | RSpec specs for the calculator and the page. |
 
 ## Key design decisions
 
