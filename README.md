@@ -22,7 +22,7 @@ Anyone opening that link sees the same result.
 
 ## Running it
 
-You need **Ruby 3.3** (see `.ruby-version`) and Bundler. No database is needed.
+You need **Ruby 4.0** (see `.ruby-version`) and Bundler. No database is needed.
 
 ```bash
 bundle install
